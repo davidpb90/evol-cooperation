@@ -160,3 +160,22 @@ def test_run_is_reproducible_with_seed():
 
     np.testing.assert_array_equal(go(5), go(5))
     assert not np.array_equal(go(5), go(6))
+
+
+def test_threshold_tie_keeps_strategy_despite_rounding():
+    # Cell centre (s, t) with t = s + 1: a D with 4 cooperating neighbours has f = 4t/8 = u
+    # exactly, which floating point rounds below u; the tie must keep the strategy.
+    s = -1 + 0.5 * 2 / 41
+    t = 0.5 * 2 / 41
+    x = np.zeros((7, 7), dtype=bool)
+    x[2, 2] = x[2, 4] = x[4, 2] = x[4, 4] = True  # (3, 3) is D with 4 C neighbours
+    assert lattice.fitness(x, s, t)[3, 3] * 1 == pytest.approx(threshold(s, t))
+    assert not lattice.threshold_step(x, s, t)[3, 3]
+
+
+def test_run_with_too_few_steps_reports_unknown_oscillation():
+    x = np.zeros((2, 6, 6), dtype=bool)
+    res = lattice.run(x, 0.1, 1.1, "threshold", steps=1)
+    assert np.isnan(res.blinking).all()
+    assert (res.kind == -1).all()
+    assert res.densities.shape == (2, 2)

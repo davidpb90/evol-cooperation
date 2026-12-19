@@ -24,7 +24,7 @@
     3,
     "seed"
   ],
-  "runtime_s": 54.5,
+  "runtime_s": 52.9,
   "environment": {
     "python": "3.13.0",
     "numpy": "2.5.5",

@@ -30,18 +30,18 @@
     "chunk": 256
   },
   "runtimes_s": {
-    "lattice_threshold": 70.0,
-    "lattice_best_neighbour": 209.0,
-    "network_threshold": 238.0,
-    "islands_game": 54.0,
+    "lattice_threshold": 58.1,
+    "lattice_best_neighbour": 190.7,
+    "network_threshold": 220.7,
+    "islands_game": 52.9,
     "heatmaps": 5.5,
     "oscillations": 1.4,
-    "cluster_index": 1.3,
-    "analytic": 2.9,
-    "snapshots": 3.6,
-    "timeseries": 24.0,
-    "plots_total": 38.7,
-    "total": 609.7
+    "cluster_index": 1.2,
+    "analytic": 3.0,
+    "snapshots": 3.7,
+    "timeseries": 23.6,
+    "plots_total": 38.5,
+    "total": 561.0
   },
   "environment": {
     "python": "3.13.0",

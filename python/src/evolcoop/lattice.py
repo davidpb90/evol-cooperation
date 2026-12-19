@@ -20,6 +20,11 @@ import numpy as np
 from .games import threshold
 
 N_NEIGHBOURS = 8
+
+# Fitness values are sums of a few matrix entries; on many (s, t) grid points exact ties
+# (f = u, or two equally fit players) are rounded either way by floating point. Comparisons
+# use this tolerance so that ties are treated as ties, as the rules specify.
+TIE_TOL = 1e-9
 NEIGHBOUR_OFFSETS = tuple((di, dj) for di in (-1, 0, 1) for dj in (-1, 0, 1) if (di, dj) != (0, 0))
 
 
@@ -56,7 +61,7 @@ def fitness(state: np.ndarray, s, t) -> np.ndarray:
 
 def threshold_step(state: np.ndarray, s, t) -> np.ndarray:
     """Analytic rule (thesis 2.3.1): switch strategy iff f < u = (1 + s + t) / 4."""
-    return state ^ (fitness(state, s, t) < threshold(s, t))
+    return state ^ (fitness(state, s, t) < threshold(s, t) - TIE_TOL)
 
 
 def best_neighbour_step(state: np.ndarray, s, t) -> np.ndarray:
@@ -68,7 +73,9 @@ def best_neighbour_step(state: np.ndarray, s, t) -> np.ndarray:
     f = fitness(state, s, t)
     best_c = _box_max(np.where(state, f, -np.inf))
     best_d = _box_max(np.where(state, -np.inf, f))
-    return np.where(best_c > best_d, True, np.where(best_d > best_c, False, state))
+    return np.where(
+        best_c > best_d + TIE_TOL, True, np.where(best_d > best_c + TIE_TOL, False, state)
+    )
 
 
 def herz_total_payoff(state: np.ndarray, s, t, theta) -> np.ndarray:
@@ -81,7 +88,7 @@ def herz_sign_step(state: np.ndarray, s, t, theta) -> np.ndarray:
 
     With theta = (1 + s + t) / 4 this is exactly ``threshold_step``.
     """
-    return state ^ (herz_total_payoff(state, s, t, theta) < 0)
+    return state ^ (herz_total_payoff(state, s, t, theta) < -TIE_TOL)
 
 
 def herz_noisy_step(
@@ -144,8 +151,8 @@ class LatticeRun:
     final_state: np.ndarray  # (*ensemble, L, L)
     final_density: np.ndarray  # mean density over the last ``average_last`` steps
     cluster_index: np.ndarray  # of the final state
-    blinking: np.ndarray  # fraction of sites flipping every step over the last ``window`` states
-    kind: np.ndarray  # 0 fixed point, 1 period 2, 2 other (from the final 3 states)
+    blinking: np.ndarray  # share of sites flipping at every step of the last ``window`` states
+    kind: np.ndarray  # 0 fixed point, 1 period 2, 2 other, -1 unknown (fewer than 3 states)
 
 
 def run(
@@ -168,11 +175,16 @@ def run(
         recent.append(state)
     dens = np.asarray(densities)
     recent_list = list(recent)
+    if len(recent_list) >= 3:
+        blinking, kind = blinking_fraction(recent_list), dynamics_kind(recent_list)
+    else:  # too few states to tell (steps < 2 or window < 3)
+        blinking = np.full(state.shape[:-2], np.nan)
+        kind = np.full(state.shape[:-2], -1)
     return LatticeRun(
         densities=dens,
         final_state=state,
         final_density=dens[-average_last:].mean(axis=0),
         cluster_index=cluster_index(state),
-        blinking=blinking_fraction(recent_list),
-        kind=dynamics_kind(recent_list),
+        blinking=blinking,
+        kind=kind,
     )

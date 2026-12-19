@@ -51,3 +51,12 @@ def test_network_run_reproducible():
         return network.run(state, s, t, 15, rng).densities
 
     np.testing.assert_array_equal(go(1), go(1))
+
+
+def test_blinking_unknown_before_four_steps():
+    rng = np.random.default_rng(3)
+    state = rng.random((2, 20)) < 0.5
+    res = network.run(state, np.array([[0.1], [0.2]]), np.array([[1.1], [1.2]]), 2, rng)
+    assert np.isnan(res.blinking).all()
+    res0 = network.run(state, np.array([[0.1], [0.2]]), np.array([[1.1], [1.2]]), 0, rng)
+    assert np.isnan(res0.blinking).all()

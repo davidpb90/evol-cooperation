@@ -21,6 +21,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from .games import threshold
+from .lattice import TIE_TOL
 
 
 def initial_weights(n_players: int, ensemble: int = 1) -> np.ndarray:
@@ -71,7 +72,7 @@ def step(
     diag = np.arange(n)
     new_w[:, diag, diag] = 0.0
     fit = pay.mean(axis=-1)
-    new_state = state ^ (fit < threshold(s, t))
+    new_state = state ^ (fit < threshold(s, t) - TIE_TOL)
     return new_state, new_w, fit
 
 
@@ -112,9 +113,13 @@ def run(
         state, weights, _ = step(state, weights, s, t, rng, k=k, eps=eps)
         densities.append(state.mean(-1))
         recent = [*recent[-4:], state]
-    flips = np.ones(state.shape, dtype=bool)
-    for prev, cur in zip(recent[:-1], recent[1:], strict=True):
-        flips &= prev != cur
+    if len(recent) == 5:
+        flips = np.ones(state.shape, dtype=bool)
+        for prev, cur in zip(recent[:-1], recent[1:], strict=True):
+            flips &= prev != cur
+        blinking = flips.mean(-1)
+    else:  # fewer than 4 steps taken
+        blinking = np.full(state.shape[0], np.nan)
     dens = np.asarray(densities)
     return NetworkRun(
         densities=dens,
@@ -122,5 +127,5 @@ def run(
         final_weights=weights,
         final_density=dens[-average_last:].mean(0),
         assortment=assortment(state, weights),
-        blinking=flips.mean(-1),
+        blinking=blinking,
     )

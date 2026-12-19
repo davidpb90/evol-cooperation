@@ -48,8 +48,8 @@ cooperator counts, which is exact for well-mixed islands.
 
 ## Experiments and results (2026 re-run)
 
-`uv run python -m evolcoop` took about 10 minutes on a 2019 Intel MacBook (sweeps: lattice
-threshold 70 s, lattice best neighbour 209 s, network 238 s, islands 54 s; figures 40 s).
+`uv run python -m evolcoop` took about 9.5 minutes on an Intel MacBook (sweeps: lattice
+threshold 58 s, lattice best neighbour 191 s, network 221 s, islands 53 s; figures 40 s).
 Each figure is in `results/` as `<name>.png` (200 dpi) and `<name>.svg`, plus `<name>-dark.*`
 for dark pages (transparent background, light text). Parameters, seeds and runtimes are in
 the JSON next to each figure and in `results/run.json`; the numbers are in the CSVs.
@@ -83,7 +83,7 @@ of the sweep):
   to (0, 1.63) (densities up to 0.95 just above t = 1) and die out above it; HD keeps
   mixed, partly blinking states (22 % of the HD grid points end in a period-2 cycle).
 * **Evolving network, threshold rule.** Qualitatively like the threshold-rule lattice but
-  smoother and a little lower: about 0.42 in PD, 0.66 in SH, 0.63 in HD and 0.98 in
+  smoother and a little lower: about 0.42 in PD, 0.65 in SH, 0.63 in HD and 0.98 in
   Harmony; 7–12 % of players keep flipping outside Harmony.
 * **Islands, game fitness.** Each island is well mixed, so the outcome is the replicator
   picture with drift: defectors take over the whole PD quadrant, Harmony goes to full
