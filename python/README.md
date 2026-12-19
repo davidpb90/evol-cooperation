@@ -73,7 +73,7 @@ of the sweep):
   integer thresholds on the number of cooperating neighbours, so the map is made of bands
   roughly parallel to t = s + 1; for example the HD point (0.5, 1.5) and the SH point
   (−0.5, 0.5) have exactly the same thresholds and the same dynamics. In the PD half
-  (above t ≈ s + 1) 5–13 % of the sites keep flipping every step, but the lattice as a
+  (above t ≈ s + 1) 3–13 % of the sites keep flipping every step, but the lattice as a
   whole is not periodic; whole-lattice period-2 cycles appear only in a narrow band along
   the class 5b / 6a boundary t = s + 1 (θ = a). An all-defector lattice flips to all
   cooperators in one step (f = 0 < u), and all-cooperator lattices never change (f = 1 ≥ u).
