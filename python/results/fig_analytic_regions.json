@@ -1,0 +1,14 @@
+{
+  "thetas": [
+    "0",
+    "0.25",
+    "a = (1+s+t)/4 (equals the threshold rule)"
+  ],
+  "resolution": 301,
+  "note": "With theta = a the threshold rule f < u is exactly the sign rule p < 0.",
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}

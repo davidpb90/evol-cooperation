@@ -1,0 +1,51 @@
+{
+  "config": {
+    "grid": 41,
+    "network_grid": 21,
+    "seeds": 3,
+    "initial_density": 0.5,
+    "L": 64,
+    "lattice_steps": 150,
+    "snapshot_L": 100,
+    "snapshot_steps": [
+      0,
+      1,
+      5,
+      150
+    ],
+    "timeseries_steps": 100,
+    "island_size": 256,
+    "island_generations": 200,
+    "relative_fitness": [
+      1.2,
+      1.0,
+      0.9,
+      0.8
+    ],
+    "network_players": 256,
+    "network_k": 8,
+    "network_eps": 0.001,
+    "network_steps": 150,
+    "average_last": 20,
+    "chunk": 256
+  },
+  "runtimes_s": {
+    "lattice_threshold": 70.0,
+    "lattice_best_neighbour": 209.0,
+    "network_threshold": 238.0,
+    "islands_game": 54.0,
+    "heatmaps": 5.5,
+    "oscillations": 1.4,
+    "cluster_index": 1.3,
+    "analytic": 2.9,
+    "snapshots": 3.6,
+    "timeseries": 24.0,
+    "plots_total": 38.7,
+    "total": 609.7
+  },
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}

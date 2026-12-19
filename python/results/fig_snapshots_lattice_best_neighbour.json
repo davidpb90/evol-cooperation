@@ -1,0 +1,43 @@
+{
+  "rule": "best_neighbour",
+  "L": 100,
+  "initial_density": 0.5,
+  "points": {
+    "PD": [
+      -0.25,
+      1.25
+    ],
+    "HD": [
+      0.5,
+      1.5
+    ],
+    "SH": [
+      -0.5,
+      0.5
+    ],
+    "HG": [
+      0.5,
+      0.5
+    ]
+  },
+  "steps_shown": [
+    0,
+    1,
+    5,
+    150
+  ],
+  "seed_key": [
+    2016,
+    4,
+    "game index"
+  ],
+  "colours": {
+    "cooperator": "#ffe945",
+    "defector": "#00204c"
+  },
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}

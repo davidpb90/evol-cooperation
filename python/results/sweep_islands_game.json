@@ -1,0 +1,33 @@
+{
+  "structure": "Islands, Moran process (game fitness)",
+  "initial_density": 0.5,
+  "seeds": 3,
+  "average_last": "20 generations",
+  "payoff_matrix": "[[1, s], [t, 0]]",
+  "grid_points": "cell centres of an n x n grid on -1<s<1, 0<t<2",
+  "columns": {
+    "density_mean": "final cooperator density (mean over last steps, then over seeds)",
+    "density_std": "standard deviation over seeds",
+    "cluster_or_assortment": "lattice: cluster index; network: weight assortment",
+    "blinking_fraction": "share of players that flipped at each of the last 4 steps",
+    "period2_fraction": "share of seeds whose whole lattice is in a period-2 cycle"
+  },
+  "rule": "Moran birth-death per island + ring migration every step",
+  "grid": 41,
+  "islands": 4,
+  "island_size": 256,
+  "generations": 200,
+  "steps": 51200,
+  "birth_weight": "average payoff minus the smallest matrix entry min(0, s)",
+  "seed_key": [
+    2016,
+    3,
+    "seed"
+  ],
+  "runtime_s": 54.5,
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}
