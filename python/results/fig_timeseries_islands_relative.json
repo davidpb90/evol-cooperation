@@ -1,0 +1,23 @@
+{
+  "initial_density": 0.5,
+  "island_size": 256,
+  "relative_fitness": [
+    1.2,
+    1.0,
+    0.9,
+    0.8
+  ],
+  "generations": 200,
+  "seed_key": [
+    2016,
+    8,
+    "seed"
+  ],
+  "seeds": 3,
+  "drawn": "mean over seeds",
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}

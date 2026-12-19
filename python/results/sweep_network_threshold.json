@@ -1,0 +1,32 @@
+{
+  "structure": "Evolving network, threshold rule",
+  "initial_density": 0.5,
+  "seeds": 3,
+  "average_last": 20,
+  "payoff_matrix": "[[1, s], [t, 0]]",
+  "grid_points": "cell centres of an n x n grid on -1<s<1, 0<t<2",
+  "columns": {
+    "density_mean": "final cooperator density (mean over last steps, then over seeds)",
+    "density_std": "standard deviation over seeds",
+    "cluster_or_assortment": "lattice: cluster index; network: weight assortment",
+    "blinking_fraction": "share of players that flipped at each of the last 4 steps",
+    "period2_fraction": "share of seeds whose whole lattice is in a period-2 cycle"
+  },
+  "rule": "threshold",
+  "grid": 21,
+  "players": 256,
+  "interactions_per_step": 8,
+  "weight_floor_eps": 0.001,
+  "steps": 150,
+  "seed_key": [
+    2016,
+    2,
+    "seed"
+  ],
+  "runtime_s": 220.7,
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}

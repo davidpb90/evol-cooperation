@@ -1,0 +1,36 @@
+{
+  "initial_density": 0.5,
+  "points": {
+    "PD": [
+      -0.25,
+      1.25
+    ],
+    "HD": [
+      0.5,
+      1.5
+    ],
+    "SH": [
+      -0.5,
+      0.5
+    ],
+    "HG": [
+      0.5,
+      0.5
+    ]
+  },
+  "island_size": 256,
+  "islands": 4,
+  "generations": 200,
+  "seed_key": [
+    2016,
+    7,
+    "seed"
+  ],
+  "seeds": 3,
+  "drawn": "mean over seeds",
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.5.5",
+    "master_seed": 2016
+  }
+}
